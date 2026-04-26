@@ -1,0 +1,95 @@
+@* Views/Booking/Confirmation.cshtml
+   Booking receipt displayed after a successful booking.
+   Mirrors Gemini's "Confirmation" action intention.
+*@
+@model Movie_Booking_Web_App.Models.BookingConfirmationViewModel
+@{
+    ViewData["Title"] = "Booking Confirmed";
+    Layout = "_Layout";
+}
+
+<div class="text-center mb-4">
+    <div style="font-size:64px">🎉</div>
+    <div class="page-title" style="color:#e8b84b">Booking Confirmed!</div>
+    <p style="color:#7a7a99">Your seats are reserved. Enjoy the film!</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div style="background:#13131c;border:1px solid #2a2a40;
+                    border-radius:14px;overflow:hidden">
+
+            <!-- Receipt header -->
+            <div style="background:#1c1c2e;padding:20px 28px;
+                        border-bottom:1px solid #2a2a40">
+                <div style="font-family:'Bebas Neue',sans-serif;
+                            font-size:26px;letter-spacing:1px">
+                    @Model.Booking.Showtime.Movie.Title
+                </div>
+                <div style="color:#7a7a99;font-size:13px;margin-top:4px">
+                    Booking Ref:
+                    <span style="color:#e8b84b;font-weight:600">
+                        #@Model.Booking.Id.ToString("D6")
+                    </span>
+                </div>
+            </div>
+
+            <!-- Receipt body — mirrors Gemini's Confirmation intent -->
+            <div style="padding:24px 28px">
+
+                @{
+                    void Row(string label, string val, bool gold = false)
+                    {
+                        <div class="d-flex justify-content-between mb-3" style="font-size:14px">
+                            <span style="color:#7a7a99">@label</span>
+                            <span @(gold ? "style=color:#e8b84b;font-weight:600" : "")>@val</span>
+                        </div>
+                    }
+                }
+
+                @{
+                    Row("Cinema", Model.Booking.Showtime.Cinema.Name);
+                }
+                @{
+                    Row("Movie", Model.Booking.Showtime.Movie.Title);
+                }
+                @{
+                    Row("Date", Model.Booking.Showtime.StartTime.ToString("dddd, dd MMMM yyyy"));
+                }
+                @{
+                    Row("Showtime", Model.Booking.Showtime.StartTime.ToString("HH:mm"));
+                }
+                @{
+                    Row("Email", Model.Booking.CustomerEmail);
+                }
+                @{
+                    Row("Seats Booked", Model.Booking.SeatCount.ToString());
+                }
+
+                <hr style="border-color:#2a2a40" />
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold" style="font-size:16px">Total Paid</span>
+                    <span style="font-family:'Bebas Neue',sans-serif;
+                                 font-size:32px;color:#e8b84b">
+                        R @Model.Booking.TotalPrice.ToString("F2")
+                    </span>
+                </div>
+            </div>
+
+            <!-- Footer actions -->
+            <div style="background:#1c1c2e;padding:20px 28px;
+                        border-top:1px solid #2a2a40;
+                        display:flex;gap:12px;flex-wrap:wrap">
+                <a asp-controller="Booking" asp-action="MyBookings"
+                   class="btn btn-gold">
+                    <i class="bi bi-ticket-perforated me-2"></i>My Bookings
+                </a>
+                <a asp-controller="Cinema" asp-action="Index"
+                   class="btn btn-outline-gold">
+                    <i class="bi bi-building me-2"></i>Browse Cinemas
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

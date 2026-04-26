@@ -1,0 +1,103 @@
+@* Views/Booking/MyBookings.cshtml
+   Lists all bookings (active + cancelled) for the logged-in user.
+   Cancel button triggers BookingController.Cancel (BR-7).
+*@
+@model Movie_Booking_Web_App.Models.MyBookingsViewModel
+@{
+    ViewData["Title"] = "My Bookings";
+    Layout = "_Layout";
+}
+
+<div class="page-title">My Bookings</div>
+<p class="page-sub">All your upcoming and past reservations.</p>
+
+@if (!Model.Bookings.Any())
+{
+    <div class="alert-info-cb">
+        <i class="bi bi-info-circle me-2"></i>
+        You have no bookings yet.
+        <a asp-controller="Cinema" asp-action="Index" style="color:#e8b84b">
+            Browse cinemas to get started →
+        </a>
+    </div>
+}
+else
+{
+    foreach (var b in Model.Bookings)
+    {
+        var isActive = b.Status == BookingStatus.Active;
+        var statusColour = isActive ? "#5fd05f" : "#f07070";
+        var statusBg = isActive ? "#0a2a0a" : "#2a0a0a";
+        var statusBorder = isActive ? "#3a8a3a" : "#8a3a3a";
+
+        <div class="cb-card mb-3" style="cursor:default">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+
+                <!-- Booking details -->
+                <div class="flex-grow-1">
+                    <!-- Title + status badge -->
+                    <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                        <span class="fw-semibold" style="font-size:16px">
+                            @b.Showtime.Movie.Title
+                        </span>
+                        <span style="background:@statusBg;border:1px solid @statusBorder;
+                                             color:@statusColour;border-radius:20px;
+                                             padding:2px 10px;font-size:12px;font-weight:600">
+                            @b.Status
+                        </span>
+                    </div>
+
+                    <!-- Meta row -->
+                    <div style="color:#7a7a99;font-size:13px;line-height:2">
+                        <i class="bi bi-building me-1"></i>@b.Showtime.Cinema.Name
+                        &nbsp;&middot;&nbsp;
+                        <i class="bi bi-calendar3 me-1"></i>
+                        @b.Showtime.StartTime.ToString("dd MMM yyyy")
+                        &nbsp;&middot;&nbsp;
+                        <i class="bi bi-clock me-1"></i>
+                        @b.Showtime.StartTime.ToString("HH:mm")
+                        &nbsp;&middot;&nbsp;
+                        <i class="bi bi-person-fill me-1"></i>
+                        @b.SeatCount seat(s)
+                        &nbsp;&middot;&nbsp;
+                        <span style="color:#e8b84b;font-weight:600">
+                            R @b.TotalPrice.ToString("F2")
+                        </span>
+                    </div>
+
+                    <!-- Email and booking date -->
+                    <div style="font-size:12px;color:#7a7a99;margin-top:4px">
+                        <i class="bi bi-envelope me-1"></i>@b.CustomerEmail
+                        &nbsp;&middot;&nbsp;
+                        Booked on @b.BookingDate.ToString("dd MMM yyyy HH:mm")
+                        &nbsp;&middot;&nbsp;
+                        Ref: <span style="color:#e8b84b">#@b.Id.ToString("D6")</span>
+                    </div>
+                </div>
+
+                <!-- Cancel button (active bookings only) -->
+                @if (isActive)
+                {
+                    <form asp-controller="Booking" asp-action="Cancel"
+                          asp-route-id="@b.Id" method="post"
+                          onsubmit="return confirm('Cancel this booking? Your seats will be released.')">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-cancel btn-sm px-3">
+                            <i class="bi bi-x-circle me-1"></i>Cancel
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+}
+
+<!-- CTA if no active bookings remain -->
+@if (Model.Bookings.Any() && Model.Bookings.All(b => b.Status != BookingStatus.Active))
+{
+    <div class="text-center mt-4">
+        <a asp-controller="Cinema" asp-action="Index" class="btn btn-gold px-5">
+            <i class="bi bi-building me-2"></i>Book a New Showtime
+        </a>
+    </div>
+}

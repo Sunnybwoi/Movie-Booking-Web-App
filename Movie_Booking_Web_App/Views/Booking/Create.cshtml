@@ -1,0 +1,202 @@
+@* Views/Booking/Create.cshtml
+   Gemini's original booking form — CustomerEmail + SeatCount.
+   Structure kept identical; styled with the dark cinema theme
+   and extended with a live price calculator and BR warnings.
+*@
+@model Movie_Booking_Web_App.Models.BookingCreateViewModel
+@{
+    ViewData["Title"] = "Book Tickets";
+    Layout = "_Layout";
+}
+
+<!-- Breadcrumb -->
+<div class="mb-3">
+    <a asp-controller="Showtime" asp-action="Index"
+       asp-route-id="@Model.Showtime?.CinemaId"
+       class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Showtimes
+    </a>
+</div>
+
+<div class="row g-4">
+
+    <!-- ── Left: Booking form (Gemini's original structure) ── -->
+    <div class="col-lg-7">
+
+        <!-- Movie header — mirrors Gemini's <h2>/<h3> intent -->
+        <div class="cb-card mb-4" style="cursor:default">
+            <div class="d-flex align-items-center gap-4">
+                <div style="font-size:56px;width:80px;height:80px;
+                            background:#1c1c2e;border-radius:10px;
+                            display:flex;align-items:center;justify-content:center;
+                            flex-shrink:0;overflow:hidden">
+                    @if (!string.IsNullOrWhiteSpace(Model.Showtime?.Movie.ImageUrl))
+                    {
+                        <img src="@Model.Showtime!.Movie.ImageUrl" alt="@Model.Showtime.Movie.Title"
+                             style="width:100%;height:100%;object-fit:cover" />
+                    }
+                    else
+                    {
+                        <span>🎬</span>
+                    }
+                </div>
+                <div>
+                    <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;
+                                letter-spacing:1px;margin-bottom:4px">
+                        @Model.Showtime?.Movie.Title
+                    </div>
+                    <div style="color:#7a7a99;font-size:13px">
+                        <i class="bi bi-building me-1"></i>@Model.Showtime?.Cinema.Name &nbsp;&middot;&nbsp;
+                        <i class="bi bi-geo-alt me-1"></i>@Model.Showtime?.Cinema.Location
+                    </div>
+                    <div style="font-size:13px;margin-top:6px">
+                        <i class="bi bi-calendar3 me-1" style="color:#e8b84b"></i>
+                        @Model.Showtime?.StartTime.ToString("dddd, dd MMM yyyy")
+                        &nbsp;&middot;&nbsp;
+                        <i class="bi bi-clock me-1" style="color:#e8b84b"></i>
+                        @Model.Showtime?.StartTime.ToString("HH:mm")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BR-1/BR-2 warning -->
+        @if (Model.UserHasActiveBooking)
+        {
+            <div class="alert-error-cb mb-4">
+                <i class="bi bi-slash-circle me-2"></i>
+                <strong>Booking limit reached:</strong> @Model.BlockMessage
+                <a asp-controller="Booking" asp-action="MyBookings"
+                   style="color:#e8b84b;margin-left:6px">View My Bookings →</a>
+            </div>
+        }
+
+        <!-- Validation summary -->
+        <div asp-validation-summary="ModelOnly" class="alert-error-cb mb-4"
+             style="font-size:13px"></div>
+
+        <!--
+            Gemini's original form fields — CustomerEmail + SeatCount.
+            asp-action / asp-controller kept consistent with Gemini's controller.
+        -->
+        <form asp-controller="Booking" asp-action="Create" method="post" id="bookingForm">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="ShowtimeId" />
+
+            <!-- CustomerEmail — Gemini's original field -->
+            <div class="mb-3">
+                <label asp-for="CustomerEmail" class="form-label">Your Email</label>
+                <input asp-for="CustomerEmail"
+                       class="form-control"
+                       placeholder="you@example.com"
+                       autocomplete="email" />
+                <span asp-validation-for="CustomerEmail"
+                      class="text-danger" style="font-size:12px"></span>
+            </div>
+
+            <!-- SeatCount — Gemini's original field -->
+            <div class="mb-4">
+                <label asp-for="SeatCount" class="form-label">Number of Seats</label>
+                <input asp-for="SeatCount"
+                       id="seatCountInput"
+                       type="number" min="1" max="10"
+                       class="form-control"
+                       style="max-width:140px" />
+                <div style="font-size:12px;color:#7a7a99;margin-top:4px">
+                    Maximum 10 seats per booking.
+                    <span style="color:#e8b84b;font-weight:600">
+                        @Model.Showtime?.AvailableSeats seats available.
+                    </span>
+                </div>
+                <span asp-validation-for="SeatCount"
+                      class="text-danger" style="font-size:12px"></span>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-lg px-5"
+                    @(Model.UserHasActiveBooking ? "disabled" : "")>
+                <i class="bi bi-ticket-perforated me-2"></i>Confirm Booking
+            </button>
+        </form>
+    </div>
+
+    <!-- ── Right: Live price summary ── -->
+    <div class="col-lg-5">
+        <div class="cb-card" style="cursor:default;position:sticky;top:80px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;
+                        letter-spacing:1px;margin-bottom:18px">
+                Order Summary
+            </div>
+
+            @{
+                void SummaryRow(string label, string value, bool gold = false)
+                {
+                    <div class="d-flex justify-content-between mb-2" style="font-size:14px">
+                        <span style="color:#7a7a99">@label</span>
+                        <span style="@(gold ? "color:#e8b84b;font-weight:600" : "")">@value</span>
+                    </div>
+                }
+            }
+
+            @{
+                SummaryRow("Cinema", Model.Showtime?.Cinema.Name ?? "—");
+            }
+            @{
+                SummaryRow("Movie", Model.Showtime?.Movie.Title ?? "—");
+            }
+            @{
+                SummaryRow("Date", Model.Showtime?.StartTime.ToString("dd MMM yyyy") ?? "—");
+            }
+            @{
+                SummaryRow("Showtime", Model.Showtime?.StartTime.ToString("HH:mm") ?? "—");
+            }
+            @{
+                SummaryRow("Price/seat", $"R {Model.Showtime?.Price:F2}");
+            }
+
+            <hr style="border-color:#2a2a40" />
+
+            <div class="d-flex justify-content-between mb-1" style="font-size:14px">
+                <span style="color:#7a7a99">Seats</span>
+                <span id="summarySeats" style="color:#e8b84b;font-weight:600">1</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span class="fw-semibold">Total</span>
+                <span id="summaryTotal"
+                      style="font-family:'Bebas Neue',sans-serif;
+                             font-size:28px;color:#e8b84b">
+                    R @Model.Showtime?.Price.ToString("F2")
+                </span>
+            </div>
+
+            <!-- Seats remaining indicator -->
+            <div class="mt-3 pt-3" style="border-top:1px solid #2a2a40;font-size:13px">
+                @{
+                    var avail = Model.Showtime?.AvailableSeats ?? 0;
+                    var colour = avail > 20 ? "#5fd05f" : avail > 5 ? "#e8b84b" : "#f07070";
+                }
+                <span style="color:@colour;font-weight:600">
+                    <i class="bi bi-person-fill me-1"></i>
+                    @avail seat(s) still available
+                </span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        // Live price calculator — updates summary as user changes seat count
+        const pricePerSeat = @(Model.Showtime?.Price ?? 0);
+
+        document.getElementById('seatCountInput')
+            ?.addEventListener('input', function() {
+                const count = Math.max(1, Math.min(10, parseInt(this.value) || 1));
+                document.getElementById('summarySeats').textContent = count;
+                document.getElementById('summaryTotal').textContent =
+                    'R ' + (count * pricePerSeat).toFixed(2);
+            });
+    </script>
+}

@@ -1,0 +1,131 @@
+﻿@* Views/Showtime/Index.cshtml
+   Lists all upcoming showtimes at the selected cinema.
+   Each card links directly to the Booking/Create page —
+   keeping Gemini's original flow: Cinema → Showtime → Booking.
+*@
+@model Movie_Booking_Web_App.Models.ShowtimeIndexViewModel
+@{
+    ViewData["Title"] = "Showtimes";
+    Layout = "_Layout";
+    var cinema = Model.Cinema;
+    var cinemaId = Model.Cinema.Id;
+}
+
+<!-- Breadcrumb -->
+<div class="mb-3">
+    <a asp-controller="Cinema" asp-action="Index"
+       class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Cinemas
+    </a>
+</div>
+
+<div class="page-title">Now Showing</div>
+<p class="page-sub">
+    <i class="bi bi-building me-1"></i>@cinema?.Name — @cinema?.Location
+</p>
+@if (Model.IsAdmin)
+{
+    <div class="mb-3">
+        <a asp-action="Create" asp-route-cinemaId="@cinemaId" class="btn btn-gold">
+            <i class="bi bi-plus-circle me-1"></i>Add Showtime
+        </a>
+    </div>
+}
+
+@if (!Model.Showtimes.Any())
+{
+    <div class="alert-info-cb">
+        <i class="bi bi-info-circle me-2"></i>
+        No upcoming showtimes at this cinema. Please check back later.
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var showtime in Model.Showtimes)
+        {
+            <!-- Seats-remaining colour: green > 20, amber > 5, red <= 5 -->
+            var seatColour = showtime.AvailableSeats > 20 ? "#5fd05f"
+            : showtime.AvailableSeats > 5 ? "#e8b84b"
+            : "#f07070";
+
+            <div class="col-md-4">
+                <div class="cb-card h-100 d-flex flex-column">
+
+                    <!-- Poster placeholder -->
+                    <div style="height:130px;background:#1c1c2e;border-radius:8px;
+                                        display:flex;align-items:center;justify-content:center;
+                                        font-size:52px;margin-bottom:14px;position:relative;
+                                        overflow:hidden;">
+                        @if (!string.IsNullOrWhiteSpace(showtime.Movie.ImageUrl))
+                        {
+                            <img src="@showtime.Movie.ImageUrl" alt="@showtime.Movie.Title"
+                                 style="width:100%;height:100%;object-fit:cover" />
+                        }
+                        else
+                        {
+                            <span>🎬</span>
+                        }
+                    </div>
+
+                    <!-- Movie info -->
+                    <div class="fw-semibold" style="font-size:16px;margin-bottom:4px">
+                        @showtime.Movie.Title
+                    </div>
+                    <div style="color:#7a7a99;font-size:13px;margin-bottom:10px">
+                        @showtime.Movie.Genre &middot; @showtime.Movie.DurationMinutes min
+                    </div>
+
+                    <!-- Showtime info -->
+                    <div style="font-size:13px;margin-bottom:6px">
+                        <i class="bi bi-calendar3 me-1" style="color:#e8b84b"></i>
+                        @showtime.StartTime.ToString("dddd, dd MMM yyyy")
+                    </div>
+                    <div style="font-size:13px;margin-bottom:12px">
+                        <i class="bi bi-clock me-1" style="color:#e8b84b"></i>
+                        @showtime.StartTime.ToString("HH:mm")
+                    </div>
+
+                    <!-- Price + seats -->
+                    <div class="d-flex justify-content-between align-items-center mb-3 mt-auto">
+                        <span class="badge badge-gold px-3 py-2" style="font-size:13px;font-weight:600">
+                            R @showtime.Price.ToString("F0") / seat
+                        </span>
+                        <span style="font-size:12px;color:@seatColour;font-weight:600">
+                            <i class="bi bi-person-fill me-1"></i>
+                            @showtime.AvailableSeats / @showtime.TotalSeats seats left
+                        </span>
+                    </div>
+
+                    <!-- Book button — links to Gemini's BookingController.Create -->
+                    @if (!Model.IsAdmin && showtime.AvailableSeats > 0)
+                    {
+                        <a asp-controller="Booking" asp-action="Create"
+                           asp-route-showtimeId="@showtime.Id"
+                           class="btn btn-gold w-100">
+                            <i class="bi bi-ticket-perforated me-2"></i>Book Tickets
+                        </a>
+                    }
+                    else if (!Model.IsAdmin)
+                    {
+                        <button class="btn w-100" disabled
+                                style="background:#2a2a40;color:#7a7a99;cursor:not-allowed">
+                            <i class="bi bi-x-circle me-2"></i>Sold Out
+                        </button>
+                    }
+                    else
+                    {
+                        <div class="d-flex gap-2">
+                            <a asp-action="Edit" asp-route-id="@showtime.Id" class="btn btn-outline-gold w-100">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@showtime.Id" asp-route-cinemaId="@cinemaId" method="post"
+                                  class="w-100" onsubmit="return confirm('Delete this showtime?')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-cancel w-100">Delete</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,76 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\GitHub-Personal\\Movie Booking Web-App\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{740311AB-FABF-7643-F379-2200C8E9854B}|Movie_Booking_Web_App\\Movie_Booking_Web_App.csproj|d:\\github-personal\\movie booking web-app\\movie_booking_web_app\\services\\iblobservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740311AB-FABF-7643-F379-2200C8E9854B}|Movie_Booking_Web_App\\Movie_Booking_Web_App.csproj|solutionrelative:movie_booking_web_app\\services\\iblobservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740311AB-FABF-7643-F379-2200C8E9854B}|Movie_Booking_Web_App\\Movie_Booking_Web_App.csproj|d:\\github-personal\\movie booking web-app\\movie_booking_web_app\\services\\blobservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740311AB-FABF-7643-F379-2200C8E9854B}|Movie_Booking_Web_App\\Movie_Booking_Web_App.csproj|solutionrelative:movie_booking_web_app\\services\\blobservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740311AB-FABF-7643-F379-2200C8E9854B}|Movie_Booking_Web_App\\Movie_Booking_Web_App.csproj|d:\\github-personal\\movie booking web-app\\movie_booking_web_app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740311AB-FABF-7643-F379-2200C8E9854B}|Movie_Booking_Web_App\\Movie_Booking_Web_App.csproj|solutionrelative:movie_booking_web_app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\GitHub-Personal\\Movie Booking Web-App\\Movie_Booking_Web_App\\Program.cs",
+              "RelativeDocumentMoniker": "Movie_Booking_Web_App\\Program.cs",
+              "ToolTip": "D:\\GitHub-Personal\\Movie Booking Web-App\\Movie_Booking_Web_App\\Program.cs",
+              "RelativeToolTip": "Movie_Booking_Web_App\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T06:28:25.935Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BlobServices.cs",
+              "DocumentMoniker": "D:\\GitHub-Personal\\Movie Booking Web-App\\Movie_Booking_Web_App\\Services\\BlobServices.cs",
+              "RelativeDocumentMoniker": "Movie_Booking_Web_App\\Services\\BlobServices.cs",
+              "ToolTip": "D:\\GitHub-Personal\\Movie Booking Web-App\\Movie_Booking_Web_App\\Services\\BlobServices.cs",
+              "RelativeToolTip": "Movie_Booking_Web_App\\Services\\BlobServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T06:33:03.357Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IBlobServices.cs",
+              "DocumentMoniker": "D:\\GitHub-Personal\\Movie Booking Web-App\\Movie_Booking_Web_App\\Services\\IBlobServices.cs",
+              "RelativeDocumentMoniker": "Movie_Booking_Web_App\\Services\\IBlobServices.cs",
+              "ToolTip": "D:\\GitHub-Personal\\Movie Booking Web-App\\Movie_Booking_Web_App\\Services\\IBlobServices.cs",
+              "RelativeToolTip": "Movie_Booking_Web_App\\Services\\IBlobServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T06:34:14.704Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

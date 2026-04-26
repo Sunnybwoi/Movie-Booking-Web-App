@@ -1,0 +1,94 @@
+@* Views/Cinema/Index.cshtml
+   Displays all cinemas as clickable cards.
+   Clicking a cinema navigates to its showtime list.
+*@
+@model Movie_Booking_Web_App.Models.CinemaListViewModel
+@{
+    ViewData["Title"] = "Cinemas";
+    Layout = "_Layout";
+}
+
+<div class="page-title">Choose a Cinema</div>
+<p class="page-sub">Select a venue to see what's currently showing.</p>
+<form method="get" class="cb-card mb-3" style="cursor:default">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-9">
+            <label class="form-label">Search cinemas</label>
+            <input type="text" name="searchTerm" class="form-control" value="@Model.SearchTerm"
+                   placeholder="Search by cinema name or location" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-gold w-100">Search</button>
+        </div>
+    </div>
+</form>
+@if (Model.IsAdmin)
+{
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-gold"><i class="bi bi-plus-circle me-1"></i>Add Cinema</a>
+    </div>
+}
+
+@if (!Model.Cinemas.Any())
+{
+    <div class="alert-info-cb">
+        <i class="bi bi-info-circle me-2"></i>No cinemas available right now.
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var cinema in Model.Cinemas)
+        {
+            <div class="col-md-4">
+                <div class="cb-card h-100">
+                    <a asp-controller="Showtime" asp-action="Index"
+                       asp-route-id="@cinema.Id" class="cb-card-link">
+                        <div style="height:160px;background:#1c1c2e;border-radius:8px;overflow:hidden;margin-bottom:12px;display:flex;align-items:center;justify-content:center">
+                            @if (!string.IsNullOrWhiteSpace(cinema.ImageUrl))
+                            {
+                                <img src="@cinema.ImageUrl" alt="@cinema.Name" style="width:100%;height:100%;object-fit:cover" />
+                            }
+                            else
+                            {
+                                <span style="font-size:36px">🎭</span>
+                            }
+                        </div>
+
+                        <div style="font-family:'Bebas Neue',sans-serif;
+                                            font-size:22px;letter-spacing:1px;margin-bottom:6px">
+                            @cinema.Name
+                        </div>
+
+                        <div style="color:#7a7a99;font-size:13px;margin-bottom:14px">
+                            <i class="bi bi-geo-alt me-1"></i>@cinema.Location
+                        </div>
+
+                        <div class="d-flex gap-3 flex-wrap" style="font-size:13px">
+                            <span style="color:#e8b84b">
+                                <i class="bi bi-film me-1"></i>@cinema.TotalScreens Screens
+                            </span>
+                            <span style="color:#e8b84b">
+                                <i class="bi bi-star-fill me-1"></i>@cinema.Rating.ToString("F1")
+                            </span>
+                            <span style="color:#7a7a99">
+                                @cinema.Showtimes.Count showtime(s)
+                            </span>
+                        </div>
+                    </a>
+                    @if (Model.IsAdmin)
+                    {
+                        <div class="d-flex gap-2 mt-3">
+                            <a asp-action="Edit" asp-route-id="@cinema.Id" class="btn btn-outline-gold btn-sm">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@cinema.Id" method="post"
+                                  onsubmit="return confirm('Delete this cinema?')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-cancel btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

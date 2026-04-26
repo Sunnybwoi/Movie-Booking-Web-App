@@ -1,0 +1,81 @@
+@model Movie_Booking_Web_App.Models.MovieLibraryIndexViewModel
+@{
+    ViewData["Title"] = "Movie Library";
+    Layout = "_Layout";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+        <div class="page-title">Movie Library</div>
+        <p class="page-sub">Browse available movies and book when a cinema is assigned.</p>
+    </div>
+    @if (Model.IsAdmin)
+    {
+        <a asp-action="Create" class="btn btn-gold">
+            <i class="bi bi-plus-circle me-1"></i>Add Movie
+        </a>
+    }
+</div>
+<form method="get" class="cb-card mb-3" style="cursor:default">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-9">
+            <label class="form-label">Search movies</label>
+            <input type="text" name="searchTerm" class="form-control" value="@Model.SearchTerm"
+                   placeholder="Search by movie title or cinema" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-gold w-100">Search</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Movies.Any())
+{
+    <div class="alert-info-cb">No movies in the library yet.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var movie in Model.Movies)
+        {
+            <div class="col-md-4">
+                <div class="cb-card h-100">
+                    <div style="height:180px;background:#1c1c2e;border-radius:8px;overflow:hidden;margin-bottom:12px;display:flex;align-items:center;justify-content:center">
+                        @if (!string.IsNullOrWhiteSpace(movie.ImageUrl))
+                        {
+                            <img src="@movie.ImageUrl" alt="@movie.Title" style="width:100%;height:100%;object-fit:cover" />
+                        }
+                        else
+                        {
+                            <span style="font-size:46px">🎬</span>
+                        }
+                    </div>
+                    <div class="fw-semibold" style="font-size:18px">@movie.Title</div>
+                    <div style="color:#7a7a99;font-size:13px;margin-bottom:12px">
+                        @movie.DurationMinutes min · @movie.Year
+                    </div>
+                    <div style="font-size:13px;margin-bottom:14px">
+                        <i class="bi bi-building me-1" style="color:#e8b84b"></i>
+                        @(movie.Cinema?.Name ?? "No cinema assigned")
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        @if (!Model.IsAdmin)
+                        {
+                            <a asp-action="Book" asp-route-id="@movie.Id" class="btn btn-gold flex-grow-1">Book</a>
+                        }
+                        @if (Model.IsAdmin)
+                        {
+                            <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-outline-gold">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@movie.Id" method="post"
+                                  onsubmit="return confirm('Delete this movie?')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-cancel">Delete</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

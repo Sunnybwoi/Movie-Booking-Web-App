@@ -1,0 +1,47 @@
+@* Views/Home/Index.cshtml
+   Landing page shown to unauthenticated visitors.
+   Authenticated users are redirected straight to cinemas.
+*@
+@{
+    ViewData["Title"] = "Welcome";
+    Layout = "_Layout";
+}
+
+<div class="text-center py-5">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:80px;
+                letter-spacing:6px;color:#e8b84b;line-height:1">
+        CINE<span style="color:#f0ede6">BOOK</span>
+    </div>
+    <p style="color:#7a7a99;font-size:18px;margin-top:12px;margin-bottom:40px">
+        Browse cinemas · Choose your showtime · Book your seats.
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a asp-area="Identity" asp-page="/Account/Register"
+           class="btn btn-gold btn-lg px-5">
+            <i class="bi bi-person-plus me-2"></i>Get Started
+        </a>
+        <a asp-area="Identity" asp-page="/Account/Login"
+           class="btn btn-outline-gold btn-lg px-5">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+        </a>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="row justify-content-center mt-5 g-4">
+        @foreach (var f in new[] {
+                ("🎬", "Browse Cinemas",    "Pick from our selection of premium venues across the country."),
+                ("🕐", "Pick a Showtime",   "See what's on, when it starts, and how many seats are left."),
+                ("🎟", "Confirm Your Seats","Choose how many seats you need and lock in your booking instantly.")
+                })
+        {
+            <div class="col-md-3">
+                <div class="cb-card text-center" style="cursor:default">
+                    <div style="font-size:36px;margin-bottom:10px">@f.Item1</div>
+                    <div class="fw-semibold mb-1">@f.Item2</div>
+                    <div style="color:#7a7a99;font-size:13px">@f.Item3</div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

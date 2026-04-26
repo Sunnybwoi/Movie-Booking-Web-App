@@ -1,0 +1,10 @@
+@page
+@model Movie_Booking_Web_App.Areas.Identity.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Sign Out";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<form method="post">
+    @Html.AntiForgeryToken()
+</form>

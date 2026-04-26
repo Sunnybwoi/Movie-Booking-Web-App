@@ -1,0 +1,45 @@
+@model Movie_Booking_Web_App.Models.BookingHistoryViewModel
+@{
+    ViewData["Title"] = "Booking History";
+    Layout = "_Layout";
+}
+
+<div class="page-title">All Historical Bookings</div>
+<p class="page-sub">Search bookings by movie title or booking ID.</p>
+
+<form method="get" class="cb-card mb-4" style="cursor:default">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-8">
+            <label class="form-label">Movie title or booking ID</label>
+            <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="e.g. Orbital or 12" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-gold w-100">Search</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Bookings.Any())
+{
+    <div class="alert-info-cb">No bookings found for this search.</div>
+}
+else
+{
+    @foreach (var b in Model.Bookings)
+    {
+        <div class="cb-card mb-3" style="cursor:default">
+            <div class="d-flex justify-content-between flex-wrap gap-3">
+                <div>
+                    <div class="fw-semibold">@b.Showtime.Movie.Title</div>
+                    <div style="font-size:13px;color:#7a7a99">
+                        Booking ID: #@b.Id · @b.CustomerEmail · @b.Showtime.Cinema.Name
+                    </div>
+                </div>
+                <div style="font-size:13px;text-align:right">
+                    <div>@b.BookingDate.ToString("dd MMM yyyy HH:mm")</div>
+                    <div style="color:#e8b84b">R @b.TotalPrice.ToString("F2")</div>
+                </div>
+            </div>
+        </div>
+    }
+}
